@@ -1,0 +1,191 @@
+/* ============================================================
+   SURAKSHA — Global Design Tokens & Base Styles
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --navy:    #020B18;
+  --navy2:   #040F20;
+  --navy3:   #06182E;
+  --cyan:    #00E5FF;
+  --cyan2:   #00B4D8;
+  --blue:    #0066FF;
+  --red:     #FF1744;
+  --orange:  #FF6D00;
+  --green:   #00E676;
+  --yellow:  #FFD600;
+  --purple:  #AA00FF;
+  --text:    #E0F7FA;
+  --text2:   #90A4AE;
+  --card:    rgba(4, 20, 44, 0.88);
+  --border:  rgba(0, 229, 255, 0.13);
+  --glow:    0 0 20px rgba(0, 229, 255, 0.3);
+
+  --font-display: 'Orbitron', monospace;
+  --font-body:    'Rajdhani', sans-serif;
+  --font-mono:    'Share Tech Mono', monospace;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--navy);
+  color: var(--text);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--navy2); }
+::-webkit-scrollbar-thumb { background: rgba(0,229,255,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,229,255,0.5); }
+
+/* ---- Utility ---- */
+select, input, textarea, button {
+  color: var(--text);
+}
+select {
+  background: rgba(0,229,255,0.12) !important;
+  border-color: rgba(0,229,255,0.2) !important;
+  color: #E0F7FA !important;
+  text-shadow: none !important;
+  -webkit-text-fill-color: #E0F7FA !important;
+  -moz-text-fill-color: #E0F7FA !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  opacity: 1 !important;
+}
+select:focus,
+select:focus-visible,
+select:hover,
+select:active {
+  outline: none;
+  border-color: rgba(0,229,255,0.5) !important;
+  background: rgba(0,229,255,0.18) !important;
+  color: #E0F7FA !important;
+  -webkit-text-fill-color: #E0F7FA !important;
+}
+select:-moz-focusring {
+  color: #E0F7FA !important;
+  text-shadow: none !important;
+}
+select::-ms-expand {
+  display: none !important;
+}
+option,
+select option,
+select option:checked,
+select option:hover,
+select option:focus {
+  color: #E0F7FA !important;
+  background-color: #020B18 !important;
+}
+select option:hover,
+select option:focus,
+select option:checked {
+  background-color: rgba(0,229,255,0.2) !important;
+  color: #E0F7FA !important;
+}
+::placeholder {
+  color: var(--text2);
+}
+.clip-corner {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+.clip-corner-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+.glow-cyan  { box-shadow: var(--glow); }
+.text-cyan  { color: var(--cyan); }
+.text-red   { color: var(--red); }
+.text-green { color: var(--green); }
+.text-yellow{ color: var(--yellow); }
+.mono       { font-family: var(--font-mono); }
+.display    { font-family: var(--font-display); }
+
+/* ---- Canvas BG ---- */
+.bg-canvas {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+.danger-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255,23,68,0.055) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(0,229,255,0.055) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 90%, rgba(0,102,255,0.04) 0%, transparent 50%);
+}
+
+/* ---- Scan line animation ---- */
+@keyframes scanH {
+  0%   { top: -10px; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 100vh; opacity: 0; }
+}
+@keyframes scanV {
+  0%   { left: -10px; }
+  100% { left: calc(100vw + 10px); }
+}
+.scan-h {
+  position: fixed; left: 0; right: 0; height: 3px; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(0,229,255,0.55), transparent);
+  animation: scanH 4s linear infinite;
+}
+.scan-v {
+  position: fixed; top: 0; bottom: 0; width: 3px; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(0,229,255,0.45), transparent);
+  animation: scanV 7s linear infinite;
+}
+
+/* ---- Logo pulse ---- */
+@keyframes logoPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(0,229,255,0.3); }
+  50%       { box-shadow: 0 0 28px rgba(0,229,255,0.65); }
+}
+@keyframes shieldPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(0,229,255,0.3); }
+  50%       { box-shadow: 0 0 32px rgba(0,229,255,0.65); }
+}
+@keyframes alertPulse {
+  0%, 100% { border-color: rgba(255,23,68,0.3); }
+  50%       { border-color: rgba(255,23,68,0.75); }
+}
+@keyframes badgePulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.55; }
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ---- Badge / Status chips ---- */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; font-size: 0.68rem;
+  font-weight: 700; letter-spacing: 1px;
+  font-family: var(--font-mono);
+}
+.badge-open   { background: rgba(0,102,255,0.15);  color: #66BBFF; }
+.badge-inv    { background: rgba(255,165,0,0.13);   color: #FFA500; }
+.badge-closed { background: rgba(0,230,118,0.13);   color: var(--green); }
+.badge-rej    { background: rgba(255,23,68,0.13);   color: var(--red); }
+.badge-urgent { background: rgba(255,23,68,0.15);   color: var(--red); }
+.badge-med    { background: rgba(255,109,0,0.14);   color: var(--orange); }
+.badge-low    { background: rgba(0,230,118,0.1);    color: var(--green); }
+
+/* ---- Toast ---- */
+@keyframes toastIn  { from { transform: translateX(110%); } to { transform: translateX(0); } }
+@keyframes toastOut { from { transform: translateX(0); }    to { transform: translateX(110%); } }
